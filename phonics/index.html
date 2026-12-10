@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自然發音練習</title>
+<meta name="claude:search" content="英文自然發音（Phonics）練習網頁，國中生用手機點單字就會念出英文發音。分成八個單元：子音、短母音、子音組合、二合字、魔術 e、母音組合、拆音節、不規則常用字。另有拼讀練習與聽寫測驗，像一盒可以發聲的單字卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 給國中生的單字卡盒，清楚、友善、一看就會用
+   IDEA: 一盒會發聲的單字卡，鉛筆黃的卡盒，白色卡片
+   PICTURE: 每個單元的發音卡本身；練習區的大字卡
+   COLOUR and TYPE: 鉛筆黃 #ffcf33 主色、墨黑字、紅色 #d9412b 當重點；Andika（為識字教學設計的字型）＋系統中文字
+   LAYOUT: 上方單元標籤可橫滑，卡片一欄（手機）到三欄（平板），練習區固定在單元下方 */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#16140f);--ink:light-dark(#1b1a17,#f3efe4);--box:light-dark(#ffcf33,#3a2f0b);--card:light-dark(#ffffff,#23201a);--line:light-dark(#e6dcc4,#3b362c);--mute:light-dark(#6b6457,#a9a291);--red:light-dark(#d9412b,#ff7a63);--soft:light-dark(#fff1c2,#2c2614)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Andika","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.en{font-family:"Andika",sans-serif}
+header{background:var(--box);padding:22px max(5vw,16px) 14px}
+h1{margin:0;font-size:clamp(26px,6vw,40px);line-height:1.1;text-wrap:balance}
+header p{margin:6px 0 0;font-size:15px;color:light-dark(#4a3d10,#e8d9a6)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,16px);scroll-snap-type:x mandatory;background:var(--box);position:sticky;top:0;z-index:2;border-bottom:2px solid light-dark(#1b1a17,#000)}
+.tabs button{flex:none;scroll-snap-align:start;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--box)}
+main{max-width:1100px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.unit-h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:6px 0 4px}
+.unit-h h2{margin:0;font-size:24px}
+.goal{color:var(--mute);font-size:15px;margin:0 0 14px}
+.note{background:var(--soft);border-left:4px solid var(--red);padding:10px 12px;border-radius:6px;font-size:15px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 2px 0 var(--line)}
+.top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pat{font-size:30px;font-weight:700;line-height:1}
+.kk{font-family:"Segoe UI","Lucida Sans Unicode","Arial Unicode MS",sans-serif;color:var(--red);font-size:17px}
+.tip{color:var(--mute);font-size:14px;margin:4px 0 8px}
+.words{display:flex;flex-wrap:wrap;gap:6px}
+.w{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 11px;font:inherit;font-size:18px;min-height:44px;cursor:pointer}
+.w:focus-visible,.tabs button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w.on{background:var(--box);border-color:var(--ink)}
+.w b{color:var(--red)}
+.split{letter-spacing:.02em}.split i{font-style:normal;color:var(--mute);padding:0 3px}
+section.prac{margin-top:26px;background:var(--box);border-radius:18px;padding:16px}
+.prac h3{margin:0 0 4px;font-size:20px}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.btn{border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 16px;font:inherit;font-size:16px;min-height:44px;cursor:pointer}
+.btn.main{background:var(--ink);color:var(--box)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--box)}
+.stage{background:var(--card);border-radius:14px;padding:18px;text-align:center}
+.big{font-size:clamp(44px,13vw,84px);font-weight:700;line-height:1.1;margin:6px 0 12px;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+input{font:inherit;font-size:22px;padding:8px 12px;border:2px solid var(--ink);border-radius:10px;width:min(100%,280px);background:var(--bg);color:var(--ink);text-align:center}
+.res{min-height:28px;margin-top:10px;font-size:18px}
+.ok{color:light-dark(#1d7a3a,#6fdc8c)}.bad{color:var(--red)}
+.score{color:var(--mute);font-size:14px;margin-top:6px}
+.speed{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-left:auto}
+.warn{display:none;background:var(--red);color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
+@media (prefers-reduced-motion:no-preference){.w.on{transform:scale(1.06);transition:transform .15s}}
+</style>
+</head>
+<body>
+<header>
+  <a href="../" style="color:inherit;font-size:15px;text-decoration:none;display:inline-block;margin-bottom:6px;min-height:32px">← 回學習資源首頁</a>
+  <h1>自然發音練習</h1>
+  <p>點一下單字就會念。先聽、再跟著念，最後自己拼出來。</p>
+</header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="單元"></nav>
+<main>
+  <div class="warn" id="warn">這台裝置的瀏覽器沒有英文語音。請改用 Chrome 或 Safari 開啟，或到手機設定下載英文語音。</div>
+  <div id="unit"></div>
+  <section class="prac" aria-label="練習">
+    <div class="unit-h"><h3>練習這個單元</h3>
+      <label class="speed"><input type="checkbox" id="slow" checked style="width:auto;font-size:16px"> 慢速念</label></div>
+    <div class="modes">
+      <button class="btn" id="mRead" aria-pressed="true">拼讀：看字念出來</button>
+      <button class="btn" id="mDict" aria-pressed="false">聽寫：聽音拼出來</button>
+    </div>
+    <div class="stage" id="stage"></div>
+  </section>
+</main>
+<footer>念出來的是整個單字的發音。單獨一個字母的聲音，請看紅色的 KK 音標，並聽老師示範。</footer>
+
+<script>
+{
+const U = [
+ {t:"子音字母的聲音", g:"看到字母，2 秒內說出它的聲音（不是字母的名字）",
+  n:"b 的名字是「逼」，但在字裡只念短短的 [b]。點例字聽它在字裡的聲音。",
+  c:[["b","b","bag bus big","雙唇閉緊再彈開，有聲"],["c","k","cat cup cake","接 e、i、y 念 [s]：city"],["d","d","dog desk red","舌尖頂上牙齦，有聲"],["f","f","fish fan five","上齒碰下唇吹氣，無聲"],["g","g","go bag girl","接 e、i 常念 [dʒ]：giant"],["h","h","hat hot he","像哈氣"],["j","dʒ","jam job juice","嘴唇微嘟，有聲"],["k","k","kid kite desk","和 c 的 [k] 一樣"],["l","l","leg lion ball","舌尖頂上牙齦"],["m","m","man map mom","閉嘴，鼻子發聲"],["n","n","net nine sun","舌尖頂上牙齦，鼻子發聲"],["p","p","pen pig cup","同 b 嘴形，無聲噴氣"],["qu","kw","queen quiz quick","q 幾乎都和 u 一起"],["r","r","red run rice","嘴唇嘟起，舌頭往後捲"],["s","s","sun sit bus","嘶嘶聲，無聲"],["t","t","ten top cat","同 d 位置，無聲"],["v","v","van five very","同 f 嘴形，要震動"],["w","w","wet win window","嘴唇嘟成小圓再張開"],["x","ks","box six fox","字尾念 [ks]"],["y","j","yes you yellow","字首當子音"],["z","z","zoo zero quiz","同 s 嘴形，要震動"]],
+  p:"bag bed big box bus cat cup dog fan fish hat hot jam leg man map net pen pig red run sit six sun ten top van wet yes zoo"},
+ {t:"五個短母音", g:"會拼讀三個字母的字，例如 cat、bed、sit",
+  n:"拼讀步驟：c－a－t 一個一個念，前兩個黏起來 ca－t，再一口氣念 cat。",
+  c:[["a","æ","cat hat bat man fan can bag map","嘴巴張大，嘴角往兩邊拉"],["e","ɛ","bed red pen ten hen net wet leg","嘴巴半開，比 a 小"],["i","ɪ","sit hit pig big dig pin win lip","短而放鬆，不要念成「衣」"],["o","ɑ","hot not dog log top hop box fox","嘴巴張大成圓"],["u","ʌ","cup sun run fun bus cut nut bug","嘴巴放鬆，短短的「ㄜ」"]],
+  p:"cat hat man fan bag map bed red pen ten net leg sit pig big pin lip hot dog top box fox cup sun run bus cut bug"},
+ {t:"子音組合", g:"兩個子音黏在一起念，中間不加母音",
+  n:"friend 拆成 fr＋e＋nd。中間的 i 不發音，記法：a fr-i-end is there till the END。",
+  c:[["r 組","","bring crab drum frog grass print trip","br cr dr fr gr pr tr"],["l 組","","black clap flag glad plan slow","bl cl fl gl pl sl"],["s 組","","skip small snack spin stop swim","sk sm sn sp st sw"],["字尾","","hand tent jump best desk left","nd nt mp st sk ft"],["friend","frɛnd","friend","fr＋e＋nd，i 不發音"]],
+  p:"frog flag drum stop swim hand jump tent black clap trip best desk grass friend"},
+ {t:"兩個字母、一個聲音", g:"看到 sh、ch、th 就知道是一個新的聲音",
+  c:[["sh","ʃ","ship fish shop","嘴唇嘟起，「噓」的聲音"],["ch / tch","tʃ","chair lunch watch","嘴唇嘟起"],["th","θ / ð","think three this that","舌尖放在上下牙齒中間"],["ph","f","phone photo","和 f 一樣"],["wh","w","what white when","現在多念 [w]"],["ck","k","duck back clock","只在短母音後面"],["ng","ŋ","sing long king","鼻子發聲，舌根頂上去"]],
+  p:"ship fish shop chair lunch watch think three this that phone duck back sing long king"},
+ {t:"魔術 e", g:"字尾 e 不發音，讓前面的母音念成字母的名字",
+  n:"點左右兩個字比一比：cap 和 cape 只差一個 e。",
+  c:[["a_e","e","cap cape tap tape cake name game","a 念字母名字"],["i_e","aɪ","kit kite pin pine bike time five","i 念字母名字"],["o_e","o","hop hope not note home nose","o 念字母名字"],["u_e","ju","cut cute tub tube use June","u 念字母名字"],["e_e","i","Pete these","e 念字母名字"]],
+  p:"cape tape cake name game kite pine bike time five hope note home nose cute tube use"},
+ {t:"母音組合與 r 母音", g:"看到 ai、ee、oa、ou、ar 能直接念出聲音",
+  c:[["ai / ay","e","rain wait day play","ai 在字中，ay 在字尾"],["ee / ea","i","see tree eat teach","ea 也有念 [ɛ]：bread"],["oa / ow","o","boat road snow slow","ow 也念 [aʊ]：cow"],["oo","u / ʊ","food moon book look","長的 [u]、短的 [ʊ]"],["ou / ow","aʊ","out house cow now",""],["oi / oy","ɔɪ","coin oil boy toy","oi 在字中，oy 在字尾"],["igh","aɪ","night light high","gh 不發音"],["ar","ɑr","car park star",""],["or","ɔr","fork horse short",""],["er / ir / ur","ɝ","her bird turn teacher","三個長得不一樣，聲音一樣"]],
+  p:"rain day play tree eat teach boat snow food book house cow boy coin night car park fork bird turn"},
+ {t:"長字拆音節", g:"把兩、三個音節的字拆開，一塊一塊念",
+  n:"一個音節只有一個母音的聲音。兩個母音中間夾兩個子音，就從中間切開。",
+  c:[["rab-bit","","rabbit",""],["bas-ket","","basket",""],["sis-ter","","sister",""],["pic-nic","","picnic",""],["yes-ter-day","","yesterday",""],["fan-tas-tic","","fantastic",""],["af-ter-noon","","afternoon",""],["birth-day","","birthday",""]],
+  p:"rabbit basket sister picnic yesterday fantastic afternoon birthday"},
+ {t:"不照規則的常用字", g:"很常出現但不照規則念：先念熟，再用記法背拼字",
+  c:[["friend","frɛnd","friend","fri＋end，i 不發音"],["said","sɛd","said","ai 念短的 [ɛ]"],["people","ˈpipl","people","o 不發音"],["because","bɪˈkɔz","because","be-cause"],["again","əˈgɛn","again","ai 念 [ɛ]"],["one / two","wʌn / tu","one two","one 有 w 音卻沒有 w"],["was / what","wɑz / hwɑt","was what","a 念 [ɑ]"],["they / their / there","ðe / ðɛr","they their there","都是 th 開頭"],["have / give / live","","have give live","字尾 e 不讓母音變長"],["come / some / love","kʌm","come some love","o 念 [ʌ]"],["do / does","du / dʌz","do does",""],["school","skul","school","sch 念 [sk]"]],
+  p:"friend said people because again one two was what they their there have give live come some love does school"}
+];
+const NUM = ["一","二","三","四","五","六","七","八"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cur = 0, mode = "read", deck = [], idx = 0, right = 0, tried = 0, voice = null;
+
+function pickVoice(){
+  if (!("speechSynthesis" in window)) return;
+  const vs = speechSynthesis.getVoices();
+  voice = vs.find(v => /en-US/i.test(v.lang) && /Samantha|Google US|Aria|Jenny|Zira/i.test(v.name))
+       || vs.find(v => /en-US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+}
+function say(text, el){
+  if (!("speechSynthesis" in window)) { $("warn").style.display = "block"; return; }
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; if (voice) u.voice = voice;
+    u.rate = $("slow").checked ? 0.65 : 0.95;
+    if (el) { el.classList.add("on"); u.onend = u.onerror = () => el.classList.remove("on"); }
+    speechSynthesis.speak(u);
+  } catch (e) { $("warn").style.display = "block"; }
+}
+function wordBtn(w, label){ return `<button class="w en" data-say="${esc(w)}">${label || esc(w)}</button>`; }
+
+function renderTabs(){
+  $("tabs").innerHTML = U.map((u,i) =>
+    `<button role="tab" id="tab${i}" aria-selected="${i===cur}" data-u="${i}">${NUM[i]}・${esc(u.t)}</button>`).join("");
+}
+function renderUnit(){
+  const u = U[cur];
+  const cards = u.c.map(([pat, kk, words, tip]) => {
+    const ws = words.split(" ");
+    const label = cur === 6 ? `<span class="split">${esc(pat).replace(/-/g,"<i>/</i>")}</span>` : esc(pat);
+    return `<div class="card"><div class="top"><span class="pat en">${label}</span>${kk ? `<span class="kk">[${esc(kk)}]</span>` : ""}</div>
+      ${tip ? `<p class="tip">${esc(tip)}</p>` : ""}<div class="words">${ws.map(w => wordBtn(w)).join("")}</div></div>`;
+  }).join("");
+  $("unit").innerHTML = `<div class="unit-h"><h2>單元${NUM[cur]}　${esc(u.t)}</h2></div><p class="goal">目標：${esc(u.g)}</p>
+    ${u.n ? `<p class="note">${esc(u.n)}</p>` : ""}<div class="grid">${cards}</div>`;
+}
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function newDeck(){ deck = shuffle(U[cur].p.split(" ")); idx = 0; right = 0; tried = 0; renderStage(); }
+function renderStage(){
+  const w = deck[idx];
+  const pos = `第 ${idx + 1} / ${deck.length} 個`;
+  if (mode === "read") {
+    $("stage").innerHTML = `<p class="score">${pos}　先自己念念看，再按「聽答案」對對看</p>
+      <div class="big en">${esc(w)}</div>
+      <div class="row"><button class="btn main" id="hear">聽答案</button><button class="btn" id="next">下一個</button></div>`;
+  } else {
+    $("stage").innerHTML = `<p class="score">${pos}　答對 ${right} / ${tried}</p>
+      <div class="row" style="margin:10px 0 14px"><button class="btn main" id="hear">播放</button></div>
+      <form id="f" class="row"><input id="ans" class="en" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="拼出你聽到的字"><button class="btn" type="submit">對答案</button></form>
+      <div class="res" id="res"></div><div class="row" style="margin-top:8px"><button class="btn" id="next">下一個</button></div>`;
+  }
+}
+function next(){ idx++; if (idx >= deck.length) { deck = shuffle(deck); idx = 0; } renderStage(); }
+function setMode(m){ mode = m; $("mRead").setAttribute("aria-pressed", m === "read"); $("mDict").setAttribute("aria-pressed", m === "dict"); newDeck(); }
+function go(i){
+  cur = i; renderTabs(); renderUnit(); newDeck();
+  try { localStorage.setItem("phonics-unit", String(i)); } catch (e) {}
+  $("tab" + i).scrollIntoView({block:"nearest", inline:"center"});
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.u !== undefined) { go(+t.dataset.u); window.scrollTo({top:0}); return; }
+  if (t.dataset.say) { say(t.dataset.say, t); return; }
+  if (t.id === "hear") say(deck[idx]);
+  if (t.id === "next") next();
+  if (t.id === "mRead") setMode("read");
+  if (t.id === "mDict") setMode("dict");
+});
+document.addEventListener("submit", e => {
+  if (e.target.id !== "f") return;
+  e.preventDefault();
+  const a = $("ans").value.trim().toLowerCase(), w = deck[idx].toLowerCase();
+  if (!a) return;
+  tried++; const ok = a === w; if (ok) right++;
+  $("res").innerHTML = ok ? `<span class="ok">答對了！${esc(deck[idx])}</span>`
+    : `<span class="bad">正確拼法是 <b class="en">${esc(deck[idx])}</b>，你寫的是 <span class="en">${esc(a)}</span></span>`;
+  $("stage").querySelector(".score").textContent = `第 ${idx + 1} / ${deck.length} 個　答對 ${right} / ${tried}`;
+  if (!ok) say(deck[idx]);
+});
+$("tabs").addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" && cur < U.length - 1) { go(cur + 1); $("tab" + cur).focus(); }
+  if (e.key === "ArrowLeft" && cur > 0) { go(cur - 1); $("tab" + cur).focus(); }
+});
+
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+else $("warn").style.display = "block";
+let start = 0; try { start = Math.min(7, Math.max(0, +(localStorage.getItem("phonics-unit") || 0))); } catch (e) {}
+go(start);
+}
+</script>
+</body>
+</html>
