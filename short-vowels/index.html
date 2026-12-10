@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短母音特訓</title>
+<meta name="description" content="短母音 a、e、i、o、u 加強練習：認識五個聲音、聽出母音、聽出差別、換母音、聽寫。">
+<meta name="theme-color" content="#ffcf33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 短母音特訓：五個母音各一個顏色，四關由易到難。答錯的題目會再出現 */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#16140f);--ink:light-dark(#1b1a17,#f3efe4);--box:light-dark(#ffcf33,#3a2f0b);--card:light-dark(#fff,#23201a);--line:light-dark(#e6dcc4,#3b362c);--mute:light-dark(#6b6457,#a9a291);--red:light-dark(#d9412b,#ff7a63);--ok:light-dark(#1d7a3a,#6fdc8c);--soft:light-dark(#fff1c2,#2c2614);
+--va:light-dark(#d9412b,#ff7a63);--ve:light-dark(#1f7a8c,#5fc6d8);--vi:light-dark(#7a4fc2,#b79cf0);--vo:light-dark(#c26a0a,#f3a54a);--vu:light-dark(#2f7d32,#7dd181)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Andika","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.en{font-family:"Andika",sans-serif}
+header{background:var(--box);padding:16px max(5vw,16px) 14px}
+header a{color:inherit;text-decoration:none;font-size:15px;display:inline-block;min-height:32px}
+h1{margin:2px 0 0;font-size:clamp(26px,6vw,38px);line-height:1.1}
+header p{margin:6px 0 0;font-size:15px;color:light-dark(#4a3d10,#e8d9a6)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--box);position:sticky;top:0;z-index:2;border-bottom:2px solid light-dark(#1b1a17,#000)}
+.tabs button{flex:none;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--box)}
+main{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 50px}
+h2{margin:4px 0 2px;font-size:22px}
+.how{color:var(--mute);margin:0 0 12px;font-size:15px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;box-shadow:0 2px 0 var(--line)}
+.big{font-size:clamp(46px,14vw,86px);font-weight:700;line-height:1.1;margin:8px 0;overflow-wrap:anywhere}
+.zh{color:var(--mute);font-size:17px;margin-bottom:6px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.btn{border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-size:17px;min-height:48px;cursor:pointer}
+.btn.main{background:var(--ink);color:var(--box)}
+.btn.choice{font-size:26px;min-width:110px}
+.btn.v{font-size:30px;width:54px;padding:8px 0;font-weight:700;text-align:center}
+.btn.good{border-color:var(--ok);background:light-dark(#e3f5e8,#173322)}
+.btn.wrong{border-color:var(--red);background:light-dark(#fde6e2,#3a1a14)}
+.btn:focus-visible,.tabs button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.va{color:var(--va)}.ve{color:var(--ve)}.vi{color:var(--vi)}.vo{color:var(--vo)}.vu{color:var(--vu)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;text-align:left}
+.vcard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.vcard .L{font-size:40px;font-weight:700;line-height:1}
+.vcard .kk{font-family:"Segoe UI","Lucida Sans Unicode",sans-serif;font-size:18px;margin-left:6px}
+.vcard p{margin:4px 0 8px;color:var(--mute);font-size:14px}
+.ws{display:flex;flex-wrap:wrap;gap:6px}
+.w{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 11px;font:inherit;font-size:19px;min-height:44px;cursor:pointer}
+input{font:inherit;font-size:24px;padding:8px 12px;border:2px solid var(--ink);border-radius:10px;width:min(100%,280px);background:var(--bg);color:var(--ink);text-align:center}
+.res{min-height:30px;margin-top:10px;font-size:18px}
+.ok{color:var(--ok)}.bad{color:var(--red)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.score{color:var(--mute);font-size:14px}
+.speed{display:flex;align-items:center;gap:6px;justify-content:flex-end;color:var(--mute);font-size:14px;margin-bottom:8px}
+.speed input{width:auto;font-size:16px}
+.warn{display:none;background:var(--red);color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px}
+.tipbox{background:var(--soft);border-left:4px solid var(--red);padding:10px 12px;border-radius:6px;font-size:15px;margin-top:14px;text-align:left}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a href="../">← 回學習資源首頁</a>
+  <h1>短母音特訓</h1>
+  <p>a、e、i、o、u 五個短母音，是所有拼讀的基礎。先聽熟，再練拼。</p>
+</header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="關卡"></nav>
+<main>
+  <div class="warn" id="warn">這個瀏覽器沒有英文語音。請改用 Safari 或 Chrome 開啟，不要在 LINE 裡面直接開。</div>
+  <label class="speed"><input type="checkbox" id="slow" checked> 慢速念</label>
+  <h2 id="ttl"></h2><p class="how" id="how"></p>
+  <div class="stage" id="stage"></div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <p class="score" id="score"></p>
+</main>
+<script>
+{
+const V = {
+  a:{kk:"æ", tip:"嘴巴張大、嘴角往兩邊拉，像不耐煩的「欸～」", w:"cat bag map hat fan man"},
+  e:{kk:"ɛ", tip:"嘴巴半開，比 a 小，不要念成「ㄟ」", w:"bed pen red ten leg net"},
+  i:{kk:"ɪ", tip:"短而放鬆，不要拉長念成「衣」", w:"sit pig big pin fish six"},
+  o:{kk:"ɑ", tip:"嘴巴張大成圓，像看醫生時的「啊」", w:"hot dog box top pot fox"},
+  u:{kk:"ʌ", tip:"嘴巴放鬆、短短的「ㄜ」", w:"cup sun bus run bug nut"}
+};
+const ID = "cat bag map hat fan man jam ham bed pen red ten leg net wet hen sit pig big pin six lip win hit hot dog box top pot fox mop not cup sun bus run bug nut mud hug".split(" ");
+const PAIRS = [["bad","bed"],["man","men"],["pan","pen"],["sat","set"],["pin","pen"],["bit","bet"],["hot","hat"],["cut","cat"],
+  ["cup","cap"],["bug","bag"],["hut","hot"],["sack","sock"],["fun","fan"],["ship","sheep"],["sit","seat"],["fill","feel"]];
+const SWAP = [["b_d","bed","床"],["b_d","bad","壞的"],["b_g","bag","袋子"],["b_g","big","大的"],["b_g","bug","蟲"],
+  ["h_t","hat","帽子"],["h_t","hot","熱的"],["h_t","hit","打"],["p_n","pen","筆"],["p_n","pin","別針"],["p_n","pan","平底鍋"],
+  ["c_t","cat","貓"],["c_t","cut","切"],["c_p","cup","杯子"],["c_p","cap","棒球帽"],["f_n","fan","電風扇"],["f_n","fun","好玩的"],
+  ["n_t","net","網子"],["n_t","nut","堅果"],["n_t","not","不"],["s_n","sun","太陽"],["r_d","red","紅色的"],["l_g","leg","腿"],
+  ["d_g","dog","狗"],["p_g","pig","豬"],["b_x","box","盒子"],["m_p","map","地圖"],["t_n","ten","十"]];
+const DICT = "cat bed sit hot cup map pen pig dog sun bag red six box bus fan leg win top run hand best milk jump frog stop".split(" ");
+const LEVELS = [
+  {t:"認識五個聲音", h:"點每個例字聽聲音，注意五個母音嘴形不一樣。聽熟了再去第 1 關。"},
+  {t:"第 1 關　聽出母音", h:"按播放，選出這個字的母音是 a、e、i、o 還是 u。"},
+  {t:"第 2 關　聽出差別", h:"兩個字只差一個母音，選出你聽到的那一個。最後幾組是短 i 和長音 ee 的比較。"},
+  {t:"第 3 關　換母音", h:"看中文意思，選出正確的母音。同一個框架換一個母音，就變成不同的字。"},
+  {t:"第 4 關　聽寫", h:"聽完拼出整個字。最後幾個字有子音組合，算是綜合挑戰。"}
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const vowelOf = w => (w.match(/[aeiou]/) || [""])[0];
+const color = w => esc(w).replace(/[aeiou]/, m => `<span class="v${m}">${m}</span>`);
+let lv = 0, deck = [], pos = 0, right = 0, done = 0, voice = null, answered = false, cur = null;
+
+function pickVoice(){ const vs = speechSynthesis.getVoices(); voice = vs.find(v => /en-US/i.test(v.lang) && /Samantha|Google US|Aria|Jenny|Zira/i.test(v.name)) || vs.find(v => /en-US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; }
+function say(t){
+  if (!("speechSynthesis" in window)) { $("warn").style.display = "block"; return; }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; if (voice) u.voice = voice; u.rate = $("slow").checked ? 0.6 : 0.95; speechSynthesis.speak(u); }
+  catch (e) { $("warn").style.display = "block"; }
+}
+function tabs(){ $("tabs").innerHTML = LEVELS.map((l, i) => `<button role="tab" aria-selected="${i === lv}" data-l="${i}">${esc(l.t.replace("　", "・"))}</button>`).join(""); }
+function start(i){
+  lv = i; pos = 0; right = 0; done = 0;
+  deck = i === 1 ? shuffle(ID).slice(0, 20) : i === 2 ? shuffle(PAIRS) : i === 3 ? shuffle(SWAP).slice(0, 20) : i === 4 ? shuffle(DICT.slice(0, 18)).concat(shuffle(DICT.slice(18))) : [];
+  $("ttl").textContent = LEVELS[i].t; $("how").textContent = LEVELS[i].h;
+  tabs(); show();
+  try { localStorage.setItem("sv-level", String(i)); } catch (e) {}
+}
+function progress(){
+  if (!deck.length) { $("bar").style.width = "0"; $("score").textContent = ""; return; }
+  $("bar").style.width = Math.min(100, pos / deck.length * 100) + "%";
+  $("score").textContent = `第 ${Math.min(pos + 1, deck.length)} / ${deck.length} 題　答對 ${right} / ${done}`;
+}
+function retry(item){ deck.splice(Math.min(deck.length, pos + 3), 0, item); }
+function finish(){
+  const pct = done ? Math.round(right / done * 100) : 0;
+  $("stage").innerHTML = `<div class="big">${pct}%</div><p>這一關答對 ${right} / ${done} 題。${pct >= 90 ? "很穩了，可以去下一關！" : "再練一次，目標 90% 以上。"}</p>
+    <div class="row"><button class="btn main" data-act="again">再練一次</button>${lv < 4 ? '<button class="btn" data-act="nextlv">下一關</button>' : ""}</div>`;
+  $("bar").style.width = "100%"; $("score").textContent = "";
+}
+function vbtns(attr){ return Object.keys(V).map(v => `<button class="btn v en v${v}" data-${attr}="${v}">${v}</button>`).join(""); }
+function show(){
+  answered = false; progress();
+  if (lv === 0) {
+    $("stage").innerHTML = `<div class="vgrid">${Object.entries(V).map(([v, d]) => `<div class="vcard"><span class="L en v${v}">${v}</span><span class="kk v${v}">[${d.kk}]</span>
+      <p>${esc(d.tip)}</p><div class="ws">${d.w.split(" ").map(w => `<button class="w en" data-say="${w}">${color(w)}</button>`).join("")}</div></div>`).join("")}</div>
+      <div class="tipbox">台灣學生最常錯的兩組：<b>a 和 e</b>（bad／bed，a 嘴巴要張得更大），還有<b>短 i 和長音 ee</b>（ship／sheep，短 i 不能拉長）。</div>
+      <div class="row"><button class="btn main" data-act="nextlv">我聽熟了，開始第 1 關</button></div>`;
+    return;
+  }
+  if (pos >= deck.length) return finish();
+  cur = deck[pos];
+  if (lv === 1) {
+    $("stage").innerHTML = `<p class="zh">按播放，這個字的母音是哪一個？</p><div class="row"><button class="btn main" data-act="play">播放</button></div>
+      <div class="row">${vbtns("v")}</div><div class="res" id="res"></div>`;
+    setTimeout(() => say(cur), 250);
+  } else if (lv === 2) {
+    cur.ans = cur[Math.random() < 0.5 ? 0 : 1];
+    $("stage").innerHTML = `<p class="zh">按播放，選出你聽到的字</p><div class="row"><button class="btn main" data-act="play">播放</button></div>
+      <div class="row">${shuffle(cur.slice(0, 2)).map(w => `<button class="btn choice en" data-pick="${w}">${w}</button>`).join("")}</div><div class="res" id="res"></div>`;
+    setTimeout(() => say(cur.ans), 250);
+  } else if (lv === 3) {
+    const [frame, , zh] = cur;
+    $("stage").innerHTML = `<div class="zh">${esc(zh)}</div><div class="big en">${esc(frame).replace("_", "＿")}</div>
+      <div class="row">${vbtns("fill")}</div><div class="res" id="res"></div>`;
+  } else {
+    $("stage").innerHTML = `<div class="row"><button class="btn main" data-act="play">播放</button></div>
+      <form id="f" class="row"><input id="ans" class="en" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="拼出你聽到的字"><button class="btn" type="submit">對答案</button></form><div class="res" id="res"></div>`;
+    setTimeout(() => say(cur), 250);
+  }
+}
+function nextBtn(){ $("res").insertAdjacentHTML("afterend", `<div class="row"><button class="btn main" data-act="next">下一題</button></div>`); }
+function mark(ok, item){ done++; if (ok) right++; else retry(item); answered = true; progress(); }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.l !== undefined) return start(+b.dataset.l);
+  if (b.dataset.say) return say(b.dataset.say);
+  const act = b.dataset.act;
+  if (act === "again") return start(lv);
+  if (act === "nextlv") return start(lv + 1);
+  if (act === "play") return say(lv === 2 ? cur.ans : cur);
+  if (act === "next") { pos++; return show(); }
+  if (answered) return;
+  if (b.dataset.v) {
+    const v = vowelOf(cur), ok = b.dataset.v === v; mark(ok, cur);
+    b.classList.add(ok ? "good" : "wrong"); if (!ok) $("stage").querySelector(`[data-v="${v}"]`).classList.add("good");
+    $("res").innerHTML = `<span class="${ok ? "ok" : "bad"}">${ok ? "對了！" : "再聽一次："}</span> <b class="en" style="font-size:28px">${color(cur)}</b>`;
+    if (!ok) say(cur); nextBtn();
+  }
+  if (b.dataset.pick) {
+    const ok = b.dataset.pick === cur.ans; mark(ok, cur.slice(0, 2));
+    b.classList.add(ok ? "good" : "wrong"); if (!ok) $("stage").querySelector(`[data-pick="${cur.ans}"]`).classList.add("good");
+    $("res").innerHTML = ok ? '<span class="ok">對了！</span>' : `<span class="bad">剛剛念的是 <b class="en">${color(cur.ans)}</b>，再聽一次</span>`;
+    if (!ok) say(cur.ans); nextBtn();
+  }
+  if (b.dataset.fill) {
+    const w = cur[1], v = vowelOf(w), ok = b.dataset.fill === v; mark(ok, cur);
+    b.classList.add(ok ? "good" : "wrong"); if (!ok) $("stage").querySelector(`[data-fill="${v}"]`).classList.add("good");
+    $("stage").querySelector(".big").innerHTML = color(w);
+    $("res").innerHTML = ok ? '<span class="ok">對了！</span>' : `<span class="bad">答案是 <b class="en">${color(w)}</b></span>`;
+    say(w); nextBtn();
+  }
+});
+document.addEventListener("submit", e => {
+  if (e.target.id !== "f") return; e.preventDefault(); if (answered) return;
+  const a = $("ans").value.trim().toLowerCase(); if (!a) return;
+  const ok = a === cur; mark(ok, cur);
+  $("res").innerHTML = ok ? `<span class="ok">答對了！</span> <b class="en">${color(cur)}</b>` : `<span class="bad">正確拼法是 <b class="en">${color(cur)}</b>，你寫的是 <span class="en">${esc(a)}</span></span>`;
+  if (!ok) say(cur); nextBtn();
+});
+
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } else $("warn").style.display = "block";
+let s = 0; try { s = Math.min(4, Math.max(0, +(localStorage.getItem("sv-level") || 0))); } catch (e) {}
+start(s);
+}
+</script>
+</body>
+</html>
