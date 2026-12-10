@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>關係代名詞互動練習</title>
+<meta name="description" content="關係代名詞 50 題互動練習：選擇、動詞一致、省略判斷、合併句子、改錯、會考綜合題，答完馬上看解析。">
+<meta name="theme-color" content="#ffcf33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 關代 50 題：六個大題當分頁，一次一題，答完立刻看解析；最後列出錯題 */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#16140f);--ink:light-dark(#1b1a17,#f3efe4);--box:light-dark(#ffcf33,#3a2f0b);--card:light-dark(#fff,#23201a);--line:light-dark(#e6dcc4,#3b362c);--mute:light-dark(#6b6457,#a9a291);--red:light-dark(#d9412b,#ff7a63);--ok:light-dark(#1d7a3a,#6fdc8c);--soft:light-dark(#fff1c2,#2c2614)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Andika","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+header{background:var(--box);padding:16px max(5vw,16px) 14px}
+header a{color:inherit;text-decoration:none;font-size:15px;display:inline-block;min-height:32px}
+h1{margin:2px 0 0;font-size:clamp(26px,6vw,38px);line-height:1.1}
+header p{margin:6px 0 0;font-size:15px;color:light-dark(#4a3d10,#e8d9a6)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--box);position:sticky;top:0;z-index:2;border-bottom:2px solid light-dark(#1b1a17,#000)}
+.tabs button{flex:none;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--box)}
+.tabs small{opacity:.75}
+main{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 50px}
+h2{margin:4px 0 2px;font-size:22px}
+.how{color:var(--mute);margin:0 0 12px;font-size:15px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 2px 0 var(--line)}
+.qn{color:var(--red);font-weight:700}
+.q{font-size:clamp(19px,4.8vw,22px);line-height:1.6;margin:4px 0 14px}
+.blank{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--ink);text-align:center}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.btn{border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit;font-size:17px;min-height:48px;cursor:pointer;text-align:left}
+.btn.main{background:var(--ink);color:var(--box);text-align:center}
+.btn.good{border-color:var(--ok);background:light-dark(#e3f5e8,#173322)}
+.btn.wrong{border-color:var(--red);background:light-dark(#fde6e2,#3a1a14)}
+.btn:disabled{cursor:default}
+.btn:focus-visible,.tabs button:focus-visible,input:focus-visible,textarea:focus-visible,.tok:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.toks{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.tok{border:1.5px dashed var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;font-size:20px;min-height:44px;cursor:pointer}
+.tok.good{border:2px solid var(--ok);background:light-dark(#e3f5e8,#173322)}
+.tok.wrong{border:2px solid var(--red);background:light-dark(#fde6e2,#3a1a14)}
+u{text-decoration-thickness:2px;text-underline-offset:4px;color:var(--red)}
+input,textarea{font:inherit;font-size:19px;padding:10px 12px;border:2px solid var(--ink);border-radius:10px;width:100%;background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.row .btn{flex:1 1 140px;text-align:center}
+.exp{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--soft);border-left:4px solid var(--red);font-size:16px}
+.exp .ok{color:var(--ok);font-weight:700}.exp .bad{color:var(--red);font-weight:700}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.score{color:var(--mute);font-size:14px}
+.big{font-size:clamp(48px,14vw,80px);font-weight:700;line-height:1.1;text-align:center}
+.review{margin:12px 0 0;padding-left:1.2em}
+.review li{margin-bottom:8px}
+.note{color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media (max-width:420px){.opts.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <a href="../">← 回學習資源首頁</a>
+  <h1>關係代名詞互動練習</h1>
+  <p>who・whom・which・whose・that。一次一題，答完馬上看為什麼。</p>
+</header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="大題"></nav>
+<main>
+  <h2 id="ttl"></h2><p class="how" id="how"></p>
+  <div class="stage" id="stage"></div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <p class="score" id="score"></p>
+</main>
+<script>
+{
+// type: mc 選擇｜fill 填字｜ox 可省略嗎｜write 合併句子｜fix 點出錯字
+const SEC = [
+ {k:"A1", sh:"選關代", t:"選出關係代名詞", h:"看先行詞是人還是物，再看關代在子句裡當主詞、受詞，還是「…的」。", qs:[
+  {n:1,type:"mc",q:"The girl ___ is singing on the stage is my cousin.",o:["who","which","whose","whom"],a:0,e:"先行詞 girl 是人，關代在子句當主詞 → who。"},
+  {n:2,type:"mc",q:"I like the cake ___ my mom made yesterday.",o:["who","which","whose","what"],a:1,e:"cake 是物，當 made 的受詞 → which；what 前面不能有先行詞。"},
+  {n:3,type:"mc",q:"Do you know the boy ___ bike was stolen?",o:["who","which","whose","whom"],a:2,e:"「男孩的腳踏車」→ 所有格 whose + 名詞。"},
+  {n:4,type:"mc",q:"This is the dog ___ saved the little girl from the river.",o:["who","which","whose","whom"],a:1,e:"dog 是動物（算物）→ which。"},
+  {n:5,type:"mc",q:"The man ___ I talked to just now is our new teacher.",o:["whom","which","whose","what"],a:0,e:"man 是人，當 talked to 的受詞 → whom。"},
+  {n:6,type:"mc",q:"She has a friend ___ father is a doctor.",o:["who","that","whose","which"],a:2,e:"「朋友的父親」→ whose father。"},
+  {n:7,type:"mc",q:"The books ___ are on the desk belong to Amy.",o:["who","which","whose","what"],a:1,e:"books 是物，當主詞 → which。"},
+  {n:8,type:"mc",q:"He is the only student ___ can answer the question.",o:["which","whose","that","whom"],a:2,e:"先行詞有 the only → 只能用 that。"},
+  {n:9,type:"mc",q:"Look at the boy and his dog ___ are running in the park.",o:["who","which","that","whose"],a:2,e:"先行詞是「人＋動物」→ 只能用 that。"},
+  {n:10,type:"mc",q:"Tell me everything ___ you know about the accident.",o:["who","that","whose","what"],a:1,e:"先行詞 everything → that；what 不能接先行詞。"}]},
+ {k:"A2", sh:"動詞一致", t:"動詞跟先行詞一致", h:"主格關代後面的動詞，要看「先行詞」是單數還是複數，也要看時間。", qs:[
+  {n:11,type:"fill",q:"The students who ___ (live) near the school walk to school every day.",a:["live"],e:"先行詞 students 是複數 → live。"},
+  {n:12,type:"fill",q:"A man who ___ (have) three cats lives next door.",a:["has"],e:"先行詞 a man 是單數 → has。"},
+  {n:13,type:"fill",q:"Mr. Lin is one of the teachers who ___ (be) good at math.",a:["are"],e:"one of the + 複數名詞 who…，先行詞是 teachers（複數）→ are。"},
+  {n:14,type:"fill",q:"The bag which ___ (be) on the chair yesterday is gone now.",a:["was"],e:"先行詞 bag 單數，時間是 yesterday → was。"},
+  {n:15,type:"fill",q:"People who ___ (exercise) every day are usually healthier.",a:["exercise"],e:"先行詞 people 是複數 → exercise。"},
+  {n:16,type:"fill",q:"The boy who ___ (break) the window last week said sorry to Ms. Wang.",a:["broke"],e:"last week 是過去 → broke。"}]},
+ {k:"B", sh:"省略", t:"可以省略嗎？", h:"只有「受格」關代可以省略。主格、所有格 whose、介系詞後面的關代都不能省。", qs:[
+  {n:17,type:"ox",q:"The movie [that] we saw last night was boring.",a:true,e:"that 是 saw 的受詞（受格）→ 可以省略。"},
+  {n:18,type:"ox",q:"The man [who] lives next door is a cook.",a:false,e:"who 是 lives 的主詞（主格）→ 不能省略。"},
+  {n:19,type:"ox",q:"The girl [whom] you met at the party is my sister.",a:true,e:"whom 是 met 的受詞 → 可以省略。"},
+  {n:20,type:"ox",q:"I have a friend [whose] brother is a singer.",a:false,e:"所有格 whose 不能省略。"},
+  {n:21,type:"ox",q:"The cat [which] is sleeping on the sofa is mine.",a:false,e:"which 是 is sleeping 的主詞 → 不能省略。"},
+  {n:22,type:"ox",q:"The man with [whom] I talked is my uncle.",a:false,e:"介系詞 with 後面的 whom 不能省略。"}]},
+ {k:"C", sh:"合併句子", t:"把兩句合併成一句", h:"① 找出指同一個人／物的字 ② 換成關代並移到子句最前面 ③ 子句緊貼先行詞，原本的代名詞刪掉。", qs:[
+  {n:23,type:"write",q:"I have a brother. He plays the piano very well.",a:["i have a brother who plays the piano very well","i have a brother that plays the piano very well"],e:"He 是主詞 → 主格 who / that。"},
+  {n:24,type:"write",q:"This is the book. I bought it yesterday.",a:["this is the book which i bought yesterday","this is the book that i bought yesterday","this is the book i bought yesterday"],e:"it 是受詞 → 受格，可以省略；子句裡的 it 要刪掉。"},
+  {n:25,type:"write",q:"The girl is crying. Her bike is broken.",a:["the girl whose bike is broken is crying"],e:"Her → whose，子句要緊跟在 girl 後面。"},
+  {n:26,type:"write",q:"The man is a famous writer. You saw him on TV.",a:["the man whom you saw on tv is a famous writer","the man who you saw on tv is a famous writer","the man that you saw on tv is a famous writer","the man you saw on tv is a famous writer"],e:"him 是受詞 → 受格，可以省略。"},
+  {n:27,type:"write",q:"I live in a house. It has a big garden.",a:["i live in a house which has a big garden","i live in a house that has a big garden"],e:"It 是主詞 → 主格 which / that。"},
+  {n:28,type:"write",q:"Do you know the woman? Her son is a doctor.",a:["do you know the woman whose son is a doctor"],e:"Her son → whose son。"},
+  {n:29,type:"write",q:"The pen is mine. You are writing with it.",a:["the pen which you are writing with is mine","the pen that you are writing with is mine","the pen you are writing with is mine","the pen with which you are writing is mine"],e:"介系詞放句尾時關代可省略；介系詞移到前面只能接 which。"},
+  {n:30,type:"write",q:"The students won the game. Ms. Chen teaches them.",a:["the students whom ms chen teaches won the game","the students who ms chen teaches won the game","the students that ms chen teaches won the game","the students ms chen teaches won the game"],e:"them 是受詞 → 受格，可以省略。"}]},
+ {k:"D", sh:"改錯", t:"點出錯的字", h:"每句只有一個地方錯。點那個字，看看要怎麼改。", qs:[
+  {n:31,type:"fix",q:"The boy which is playing basketball is Tom.",a:["which"],fix:"which → who（或 that）",e:"先行詞 boy 是人。"},
+  {n:32,type:"fix",q:"This is the song who I like best.",a:["who"],fix:"who → which（或 that，或省略）",e:"先行詞 song 是物。"},
+  {n:33,type:"fix",q:"I have a friend who live in Japan.",a:["live"],fix:"live → lives",e:"先行詞 a friend 是單數。"},
+  {n:34,type:"fix",q:"The man whose I met yesterday is a doctor.",a:["whose"],fix:"whose → whom（或 who / that，或省略）",e:"子句缺的是 met 的受詞，不是「…的」。"},
+  {n:35,type:"fix",q:"The cake that I made it is delicious.",a:["it"],fix:"刪掉 it",e:"that 已經代替 the cake，子句不能再出現 it。"},
+  {n:36,type:"fix",q:"She is the girl who her mother is a nurse.",a:["who","her"],fix:"who her → whose",e:"「女孩的媽媽」要用所有格 whose。"}]},
+ {k:"E", sh:"會考綜合", t:"會考題型綜合", h:"把前面學的全部用上。", qs:[
+  {n:37,type:"mc",q:"The museum ___ we visited last Sunday was full of people.",o:["who","whose","which","what"],a:2,e:"museum 是物，當 visited 的受詞 → which。"},
+  {n:38,type:"mc",q:"Students ___ want to join the club should sign up before Friday.",o:["who","which","whose","whom"],a:0,e:"Students 是人，當主詞 → who。"},
+  {n:39,type:"mc",q:"The woman ___ car was parked outside got a ticket.",o:["who","whose","which","that"],a:1,e:"「女士的車」→ whose car。"},
+  {n:40,type:"mc",q:"Is there anything ___ I can do for you?",o:["which","who","that","what"],a:2,e:"先行詞 anything → that。"},
+  {n:41,type:"mc",q:"Jenny is the girl ___ I want to invite to my party.",o:["whose","which","whom","what"],a:2,e:"girl 是人，當 invite 的受詞 → whom。"},
+  {n:42,type:"mc",q:"The cookies ___ Grandma baked ___ delicious.",o:["that / was","that / were","who / was","who / were"],a:1,e:"物 → that；主要子句的主詞 cookies 是複數 → were。"},
+  {n:43,type:"mc",q:"I don't like people ___ always talk loudly in the library.",o:["which","who","whose","what"],a:1,e:"people 是人，當主詞 → who。"},
+  {n:44,type:"mc",q:"This is the first movie ___ made me cry.",o:["who","that","whose","what"],a:1,e:"先行詞有 the first → that。"},
+  {n:45,type:"mc",q:"The man and the horse ___ are crossing the river look tired.",o:["who","which","that","whose"],a:2,e:"人＋動物 → that。"},
+  {n:46,type:"mc",q:"A dictionary is a book ___ tells you the meanings of words.",o:["who","what","which","whose"],a:2,e:"book 是物，當主詞 → which。"},
+  {n:47,type:"mc",q:"Those ___ have finished the test may leave the classroom now.",o:["which","who","whose","what"],a:1,e:"Those who…＝「…的那些人」。"},
+  {n:48,type:"mc",q:"The girl ___ next to me in class is very friendly.",o:["sit","who sits","who sit","which sits"],a:1,e:"先行詞 girl 是單數 → who sits。"},
+  {n:49,type:"mc",q:"Amy: Who is the tall boy over there?　Ben: He's the new student ___ came from Japan last week.",o:["who","whose","which","whom"],a:0,e:"student 是人，當 came 的主詞 → who。"},
+  {n:50,type:"mc",q:"下列哪一個句子文法正確？",o:["The pen which I lost it was red.","The man who he called me is my uncle.","The house whose roof is red is mine.","The girl whom is singing is my sister."],a:2,e:"A 多了 it；B 多了 he；D 當主詞要用 who，不能用 whom。"}]}
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => s.toLowerCase().replace(/[.,!?;:'"]/g, "").replace(/\s+/g, " ").trim();
+const blank = s => esc(s).replace("___", '<span class="blank">　</span>').replace("___", '<span class="blank">　</span>');
+let si = 0, qi = 0, answered = false;
+let log = {};  // log[題號] = true/false
+try { log = JSON.parse(localStorage.getItem("rp-log") || "{}") || {}; } catch (e) { log = {}; }
+const save = () => { try { localStorage.setItem("rp-log", JSON.stringify(log)); } catch (e) {} };
+
+function tabs(){
+  $("tabs").innerHTML = SEC.map((s, i) => {
+    const ns = s.qs.map(q => q.n), ok = ns.filter(n => log[n] === true).length, tried = ns.filter(n => n in log).length;
+    return `<button role="tab" aria-selected="${i === si}" data-s="${i}">${esc(s.k)} ${esc(s.sh)}${tried ? ` <small>${ok}/${s.qs.length}</small>` : ""}</button>`;
+  }).join("");
+}
+function openSec(i){ si = i; qi = 0; $("ttl").textContent = `${SEC[i].k}　${SEC[i].t}`; $("how").textContent = SEC[i].h; tabs(); show();
+  try { localStorage.setItem("rp-sec", String(i)); } catch (e) {} }
+function progress(){
+  const s = SEC[si]; $("bar").style.width = (qi / s.qs.length * 100) + "%";
+  const ok = s.qs.filter(q => log[q.n] === true).length;
+  $("score").textContent = `第 ${Math.min(qi + 1, s.qs.length)} / ${s.qs.length} 題　這一大題答對 ${ok} 題`;
+}
+function show(){
+  answered = false; const s = SEC[si];
+  if (qi >= s.qs.length) return summary();
+  const q = s.qs[qi]; progress();
+  let body = "";
+  if (q.type === "mc") body = `<div class="q">${blank(q.q)}</div><div class="opts ${q.o.every(o => o.length < 14) ? "two" : ""}">${q.o.map((o, j) => `<button class="btn" data-o="${j}">(${"ABCD"[j]}) ${esc(o)}</button>`).join("")}</div>`;
+  if (q.type === "fill") body = `<div class="q">${blank(q.q)}</div><form id="f"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="填入動詞"><div class="row"><button class="btn main" type="submit">對答案</button></div></form>`;
+  if (q.type === "ox") body = `<div class="q">${esc(q.q).replace(/\[(\w+)\]/, "<u>$1</u>")}</div><p class="note">畫線的關代可以省略嗎？</p><div class="opts two"><button class="btn" data-ox="1">○ 可以省略</button><button class="btn" data-ox="0">× 不能省略</button></div>`;
+  if (q.type === "write") body = `<div class="q">${esc(q.q)}</div><form id="f"><textarea id="in" autocapitalize="sentences" spellcheck="false" aria-label="寫出合併後的句子"></textarea><div class="row"><button class="btn main" type="submit">對答案</button><button class="btn" type="button" data-act="giveup">看答案</button></div></form>`;
+  if (q.type === "fix") body = `<p class="note">點錯的那個字</p><div class="toks">${q.q.split(" ").map((w, j) => `<button class="tok" data-t="${j}">${esc(w)}</button>`).join("")}</div>`;
+  $("stage").innerHTML = `<div><span class="qn">${q.n}.</span></div>${body}<div id="exp"></div>`;
+}
+function explain(ok, extra){
+  const q = SEC[si].qs[qi]; answered = true; log[q.n] = ok; save(); tabs(); progress();
+  $("exp").innerHTML = `<div class="exp"><span class="${ok ? "ok" : "bad"}">${ok ? "答對了！" : "再想想！"}</span> ${extra || ""}<br>${esc(q.e)}</div>
+    <div class="row"><button class="btn main" data-act="next">${qi + 1 < SEC[si].qs.length ? "下一題" : "看結果"}</button></div>`;
+  $("stage").querySelectorAll("button[data-o],button[data-ox],.tok").forEach(b => b.disabled = true);
+}
+function summary(){
+  const s = SEC[si], wrong = s.qs.filter(q => log[q.n] === false), ok = s.qs.filter(q => log[q.n] === true).length;
+  $("bar").style.width = "100%"; $("score").textContent = "";
+  $("stage").innerHTML = `<div class="big">${ok} / ${s.qs.length}</div>
+    ${wrong.length ? `<p>錯的題目，回去看解析再做一次：</p><ol class="review">${wrong.map(q => `<li value="${q.n}">${esc(q.q.replace(/\[|\]/g, ""))}<br><span class="note">${esc(q.e)}</span></li>`).join("")}</ol>` : "<p>全對，太棒了！</p>"}
+    <div class="row"><button class="btn main" data-act="redo">${wrong.length ? "只重做錯的" : "再做一次"}</button>${si + 1 < SEC.length ? '<button class="btn" data-act="nextsec">下一大題</button>' : ""}</div>`;
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.s !== undefined) return openSec(+b.dataset.s);
+  const q = SEC[si].qs[qi], act = b.dataset.act;
+  if (act === "next") { qi++; return show(); }
+  if (act === "nextsec") return openSec(si + 1);
+  if (act === "redo") {
+    const wrong = SEC[si].qs.filter(x => log[x.n] === false);
+    if (wrong.length) { const keep = SEC[si].qs; SEC[si] = {...SEC[si], qs: wrong, all: SEC[si].all || keep}; }
+    else if (SEC[si].all) SEC[si] = {...SEC[si], qs: SEC[si].all};
+    qi = 0; return show();
+  }
+  if (answered) return;
+  if (b.dataset.o !== undefined) {
+    const ok = +b.dataset.o === q.a; b.classList.add(ok ? "good" : "wrong");
+    $("stage").querySelector(`[data-o="${q.a}"]`).classList.add("good");
+    return explain(ok, ok ? "" : `答案是 (${"ABCD"[q.a]}) ${esc(q.o[q.a])}。`);
+  }
+  if (b.dataset.ox !== undefined) {
+    const ok = (b.dataset.ox === "1") === q.a; b.classList.add(ok ? "good" : "wrong");
+    if (!ok) $("stage").querySelector(`[data-ox="${q.a ? 1 : 0}"]`).classList.add("good");
+    return explain(ok);
+  }
+  if (b.dataset.t !== undefined) {
+    const w = b.textContent.replace(/[.,?!]/g, ""), ok = q.a.includes(w);
+    b.classList.add(ok ? "good" : "wrong");
+    if (!ok) $("stage").querySelectorAll(".tok").forEach(t => { if (q.a.includes(t.textContent.replace(/[.,?!]/g, ""))) t.classList.add("good"); });
+    return explain(ok, `改法：<b>${esc(q.fix)}</b>。`);
+  }
+  if (act === "giveup") return explain(false, `參考答案：<b>${esc(cap(q.a[0]))}</b>`);
+});
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1).replace(/\bi\b/g, "I").replace(/\btv\b/g, "TV").replace(/\bms chen\b/g, "Ms. Chen") + (s.startsWith("do you") ? "?" : ".");
+document.addEventListener("submit", e => {
+  if (e.target.id !== "f") return; e.preventDefault();
+  if (answered) return;
+  const q = SEC[si].qs[qi], v = norm($("in").value); if (!v) return;
+  const ok = q.a.some(a => norm(a) === v);
+  const all = q.type === "write" ? `可以寫成：<br>${q.a.map(a => "・" + esc(cap(a))).join("<br>")}` : `答案是 <b>${esc(q.a[0])}</b>。`;
+  explain(ok, ok && q.type === "fill" ? "" : all);
+  $("in").disabled = true;
+});
+
+let s0 = 0; try { s0 = Math.min(SEC.length - 1, Math.max(0, +(localStorage.getItem("rp-sec") || 0))); } catch (e) {}
+openSec(s0);
+}
+</script>
+</body>
+</html>
