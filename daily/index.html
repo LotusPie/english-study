@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日英文 15 分鐘</title>
+<meta name="description" content="教育部基本 1200 字、常見動詞三態、聽力和短文，每天 15 分鐘。">
+<meta name="theme-color" content="#ffcf33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#16140f);--ink:light-dark(#1b1a17,#f3efe4);--box:light-dark(#ffcf33,#3a2f0b);--card:light-dark(#fff,#23201a);--line:light-dark(#e6dcc4,#3b362c);--mute:light-dark(#6b6457,#a9a291);--red:light-dark(#d9412b,#ff7a63);--ok:light-dark(#1d7a3a,#6fdc8c);--soft:light-dark(#fff1c2,#2c2614)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Andika","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.en{font-family:"Andika",sans-serif}
+header{background:var(--box);padding:16px max(5vw,16px) 14px}
+header a{color:inherit;text-decoration:none;font-size:15px;display:inline-block;min-height:32px}
+h1{margin:2px 0 0;font-size:clamp(26px,6vw,38px);line-height:1.1}
+header p{margin:6px 0 0;font-size:15px;color:light-dark(#4a3d10,#e8d9a6)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--box);position:sticky;top:0;z-index:2;border-bottom:2px solid light-dark(#1b1a17,#000)}
+.tabs button{flex:none;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--box)}
+main{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 50px}
+h2{margin:4px 0 2px;font-size:22px}
+.how{color:var(--mute);margin:0 0 12px;font-size:15px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;box-shadow:0 2px 0 var(--line)}
+.big{font-size:clamp(46px,14vw,86px);font-weight:700;line-height:1.1;margin:8px 0;overflow-wrap:anywhere}
+.zh{color:var(--mute);font-size:17px;margin-bottom:6px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.btn{border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-size:17px;min-height:48px;cursor:pointer}
+.btn.main{background:var(--ink);color:var(--box)}
+.btn.good{border-color:var(--ok);background:light-dark(#e3f5e8,#173322)}
+.btn.wrong{border-color:var(--red);background:light-dark(#fde6e2,#3a1a14)}
+.btn:focus-visible,.tabs button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ws{display:flex;flex-wrap:wrap;gap:6px}
+.w{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 11px;font:inherit;font-size:19px;min-height:44px;cursor:pointer}
+input{font:inherit;font-size:24px;padding:8px 12px;border:2px solid var(--ink);border-radius:10px;width:min(100%,280px);background:var(--bg);color:var(--ink);text-align:center}
+.res{min-height:30px;margin-top:10px;font-size:18px}
+.ok{color:var(--ok)}.bad{color:var(--red)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.score{color:var(--mute);font-size:14px}
+.speed{display:flex;align-items:center;gap:6px;justify-content:flex-end;color:var(--mute);font-size:14px;margin-bottom:8px}
+.speed input{width:auto;font-size:16px}
+.warn{display:none;background:var(--red);color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px}
+.tipbox{background:var(--soft);border-left:4px solid var(--red);padding:10px 12px;border-radius:6px;font-size:15px;margin-top:14px;text-align:left}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.task{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;color:inherit;font:inherit;cursor:pointer;min-height:64px;box-shadow:0 2px 0 var(--line)}
+.task b{display:block;font-size:18px}.task small{color:var(--mute);font-size:14px}
+.task .ck{flex:none;width:32px;height:32px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:700}
+.task.done .ck{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#16140f)}
+.task .go{margin-left:auto;flex:none;color:var(--red);font-weight:700}
+.task:focus-visible,.x:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.opts{display:grid;gap:10px;margin-top:14px}.opts .btn{text-align:left;font-size:18px;width:100%}
+.opts.two{grid-template-columns:1fr 1fr}.opts.two .btn{text-align:center}
+.eg{font-size:20px;margin:10px 0 2px}.left{text-align:left}
+.pass{font-size:20px;line-height:1.8;text-align:left}.pass .x{background:none;border:0;border-bottom:1px dotted var(--mute);padding:0;font:inherit;color:inherit;cursor:pointer}
+.gl{position:sticky;bottom:0;background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:10px;text-align:left;min-height:42px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:17px}th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left}th{font-size:14px;color:var(--mute)}
+td .x{background:none;border:0;padding:4px 0;font:inherit;color:inherit;cursor:pointer;font-weight:700;min-height:32px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.nums div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;font-size:14px;color:var(--mute)}.nums b{display:block;font-size:28px;color:var(--ink);line-height:1.2}
+.stack{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line);margin:6px 0 14px}.stack i{display:block}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 18px}.days span{border:1px solid var(--line);border-radius:8px;text-align:center;font-size:13px;padding:6px 0;color:var(--mute)}.days .d1{background:var(--soft);color:var(--ink)}.days .d2{background:var(--ok);color:light-dark(#fff,#16140f)}
+.hide td:nth-child(2){color:transparent;background:var(--line)}
+select,textarea{font:inherit;font-size:16px;padding:8px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);max-width:100%}textarea{width:100%;min-height:80px}
+h3{margin:20px 0 6px;font-size:18px}
+.doing header,.doing .how{display:none}.doing .tabs{padding-top:8px;padding-bottom:8px}.doing .stage{padding:12px 14px}.doing .stage>.zh{margin:0}.doing .big{margin:2px 0;font-size:clamp(40px,12vw,72px)}.doing .opts{gap:8px}.doing h2{font-size:18px}.doing .speed{float:right;margin:4px 0}
+td .x,th{white-space:nowrap}
+</style>
+</head>
+<body>
+<header>
+  <a href="../">← 回學習資源首頁</a>
+  <h1>每日英文 15 分鐘</h1>
+  <p>1200 單字、動詞三態、聽力、短文。每天照著清單做完就好。</p>
+</header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="功能"></nav>
+<main>
+  <div class="warn" id="warn">這個瀏覽器沒有英文語音。請改用 Safari 或 Chrome 開啟，不要在 LINE 裡面直接開。</div>
+  <label class="speed"><input type="checkbox" id="slow"> 慢速念</label>
+  <h2 id="ttl"></h2><p class="how" id="how"></p>
+  <div id="stage"></div>
+  <div id="prog" hidden><div class="bar" aria-hidden="true"><i id="bar"></i></div><p class="score" id="score"></p></div>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
