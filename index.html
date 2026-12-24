@@ -4,87 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>英文學習資源</title>
-<meta name="description" content="英文學習資源：自然發音練習與文法講義，最新的放在最上面。">
+<meta name="description" content="每日英文練習、發音與文法教材。">
 <meta name="theme-color" content="#ffcf33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* 學習網站首頁：一本會長大的作業本。新教材加在 RES 陣列最前面即可。 */
-:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#16140f);--ink:light-dark(#1b1a17,#f3efe4);--box:light-dark(#ffcf33,#3a2f0b);--card:light-dark(#fff,#23201a);--line:light-dark(#e6dcc4,#3b362c);--mute:light-dark(#6b6457,#a9a291);--red:light-dark(#d9412b,#ff7a63)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#16140f);--ink:light-dark(#1b1a17,#f3efe4);--box:light-dark(#ffcf33,#3a2f0b);--line:light-dark(#e6dcc4,#3b362c);--mute:light-dark(#6b6457,#a9a291);--red:light-dark(#d9412b,#ff7a63)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Andika","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
-header{background:var(--box);padding:28px max(5vw,18px) 22px;border-bottom:2px solid light-dark(#1b1a17,#000)}
-h1{margin:0;font-size:clamp(28px,7vw,42px);line-height:1.1}
-header p{margin:8px 0 0;color:light-dark(#4a3d10,#e8d9a6)}
-main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 50px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
-.filters button{border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:15px;min-height:44px;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--box)}
-.item{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;color:inherit;text-decoration:none;box-shadow:0 2px 0 var(--line)}
-.item:hover,.item:focus-visible{border-color:var(--ink);outline:none}
-.item:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute)}
-.tag{border-radius:6px;padding:1px 8px;font-size:13px;background:var(--box);color:light-dark(#1b1a17,#f3efe4)}
-.tag.pdf{background:light-dark(#e7eef5,#1e2a36)}
-.new{color:#fff;background:var(--red);border-radius:6px;padding:1px 8px;font-size:12px}
-.item h2{margin:6px 0 2px;font-size:20px;line-height:1.3}
-.item p{margin:0;color:var(--mute);font-size:15px}
-.go{display:inline-block;margin-top:10px;font-weight:700;color:var(--red)}
-.empty{color:var(--mute);text-align:center;padding:30px 0}
-footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Andika","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:560px;margin:0 auto;padding:28px 20px 48px}
+h1{margin:0 0 18px;font-size:26px;line-height:1.2}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.daily{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--box);border-radius:18px;padding:22px 20px}
+.daily b{display:block;font-size:24px;line-height:1.3}
+.daily span{font-size:16px}
+.daily i{flex:none;font-style:normal;font-size:28px}
+h2{margin:34px 0 4px;font-size:16px;color:var(--mute);font-weight:400}
+.row{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.row .t{flex:1;padding:15px 0;font-size:20px}
+.row .pdf{flex:none;padding:15px 0 15px 18px;font-size:16px;color:var(--mute);text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
 <body>
-<header>
-  <h1>英文學習資源</h1>
-  <p>最新的放在最上面。把這一頁加到手機主畫面，下次一點就開。</p>
-</header>
 <main>
-  <div class="filters" id="filters" role="group" aria-label="分類"></div>
+  <h1>英文學習</h1>
+  <a class="daily" href="daily/"><span><b>每日英文 15 分鐘</b>每天先做這個</span><i aria-hidden="true">→</i></a>
   <div id="list"></div>
 </main>
-<footer>互動練習要開聲音；如果沒聲音，請用 Safari 或 Chrome 開，不要在 LINE 裡面直接開。</footer>
 <script>
 {
-// 新教材加在最前面：date 用 YYYY-MM-DD，kind 是 web（互動練習）或 pdf（講義）
-const RES = [
-  {date:"2026-12-24", cat:"每日練習", kind:"web", title:"每日英文 15 分鐘（1200 單字＋動詞三態）", url:"daily/",
-   desc:"先篩出不會的字，再照每天的清單做：複習、新單字、動詞三態、聽力、短文。進度會自動存在這台裝置。"},
-  {date:"2026-12-10", cat:"發音", kind:"web", title:"短母音特訓（a、e、i、o、u）", url:"short-vowels/",
-   desc:"先聽熟五個母音，再闖四關：聽出母音、聽出差別（bad／bed、ship／sheep）、換母音、聽寫。"},
-  {date:"2026-12-10", cat:"發音", kind:"pdf", title:"子音組合特訓講義", url:"pdf/blends-handout.pdf",
-   desc:"四種常見錯誤、念法三步驟、字首字尾組合、l 和 r 分清楚，最後一頁是練習和聽寫格。"},
-  {date:"2026-12-10", cat:"文法", kind:"web", title:"關係代名詞互動練習（50 題）", url:"relative-pronoun/",
-   desc:"選擇、動詞一致、省略判斷、合併句子、改錯、會考綜合題，答完馬上看解析，最後可以只重做錯的。"},
-  {date:"2026-12-10", cat:"發音", kind:"web", title:"子音組合特訓（fr、st、nd…）", url:"blends/",
-   desc:"四關：加一個音、聽出差別、補上組合、聽寫。答錯的字會再出現，目標每關 90% 以上。"},
-  {date:"2026-12-10", cat:"發音", kind:"web", title:"自然發音練習（會念的單字卡）", url:"phonics/",
-   desc:"八個單元，點單字就會念；有拼讀和聽寫練習，答錯會告訴你正確拼法。"},
-  {date:"2026-12-10", cat:"發音", kind:"pdf", title:"自然發音入門講義", url:"pdf/phonics-handout.pdf",
-   desc:"從字母的聲音一路學到長字拆音節，最後一頁是練習和聽寫格。"},
-  {date:"2026-12-07", cat:"文法", kind:"pdf", title:"關係代名詞講義＋50 題練習", url:"pdf/relative-pronoun.pdf",
-   desc:"who、whom、which、whose、that 怎麼選，什麼時候能省略，附會考題型練習。"},
+// 新教材加在這裡，依學習順序排。url 是互動練習，pdf 是講義，兩個可以只填一個
+const TOPICS = [
+  ["發音", [
+    {title:"自然發音", url:"phonics/", pdf:"pdf/phonics-handout.pdf"},
+    {title:"短母音", url:"short-vowels/"},
+    {title:"子音組合", url:"blends/", pdf:"pdf/blends-handout.pdf"},
+  ]],
+  ["文法", [
+    {title:"關係代名詞", url:"relative-pronoun/", pdf:"pdf/relative-pronoun.pdf"},
+  ]],
 ];
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const cats = ["全部", ...new Set(RES.map(r => r.cat))];
-let pick = "全部";
-const newest = RES.reduce((m, r) => r.date > m ? r.date : m, "");
-function render(){
-  document.getElementById("filters").innerHTML = cats.map(c =>
-    `<button aria-pressed="${c === pick}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
-  const rows = RES.filter(r => pick === "全部" || r.cat === pick);
-  document.getElementById("list").innerHTML = rows.length ? rows.map(r => `
-    <a class="item" href="${esc(r.url)}">
-      <div class="meta"><span class="tag ${r.kind}">${r.kind === "web" ? "互動練習" : "PDF 講義"}</span>
-        <span>${esc(r.cat)}</span><span>${esc(r.date.replace(/-/g, "/"))}</span>${r.date === newest ? '<span class="new">最新</span>' : ""}</div>
-      <h2>${esc(r.title)}</h2><p>${esc(r.desc)}</p>
-      <span class="go">${r.kind === "web" ? "開始練習 →" : "打開講義 →"}</span>
-    </a>`).join("") : '<p class="empty">這個分類還沒有資源。</p>';
-}
-document.getElementById("filters").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return; pick = b.dataset.c; render();
-});
-render();
+document.getElementById("list").innerHTML = TOPICS.map(([name, items]) => `<section><h2>${name}</h2>${items.map(x =>
+  `<div class="row"><a class="t" href="${x.url || x.pdf}">${x.title}</a>${x.url && x.pdf ? `<a class="pdf" href="${x.pdf}" aria-label="${x.title}講義 PDF">講義</a>` : ""}</div>`).join("")}</section>`).join("");
 }
 </script>
 </body>
