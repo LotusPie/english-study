@@ -18,29 +18,24 @@ const st = i => S.w[W[i][0]];
 const put = (i, box, wrong) => { const o = st(i) || [0, 0, 0, 0]; S.w[W[i][0]] = [box, box >= 1 && box < KNOWN ? today() + GAP[box] : 0, o[2] + (wrong ? 1 : 0), o[3] || (box >= 1 && box < KNOWN ? today() : 0)]; save(); };
 
 /* ---------- 語音 ---------- */
-let voice = null, male = null, sayId = 0;
-function pickVoice(){
-  if (!("speechSynthesis" in window)) return;
-  const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)), us = vs.filter(v => /en[-_]US/i.test(v.lang));
-  voice = us.find(v => /Samantha|Google US|Aria|Jenny|Zira|Ava/i.test(v.name)) || us[0] || vs[0] || null;
-  male = us.find(v => /Alex|Aaron|David|Guy|Mark|Tom|Evan|Nathan/i.test(v.name)) || vs.find(v => /UK English Male|Daniel|George|Ryan/i.test(v.name)) || null;
-}
-if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-const SPEAK = {"a/an":"a, an","Mr.":"mister","Mrs.":"missus","Ms.":"miz","R.O.C.":"R O C","U.S.A.":"U S A","PE":"P E"};
-function say(t){ // t：字串，或 [["W","..."],["M","..."]]
-  if (!("speechSynthesis" in window)) { $("warn").style.display = "block"; return; }
-  speechSynthesis.cancel(); const id = ++sayId;
-  const rows = Array.isArray(t) ? t : [["W", SPEAK[t] || t]];
-  setTimeout(() => { if (id !== sayId) return; rows.forEach(([who, s]) => {
-    const u = new SpeechSynthesisUtterance(s.replace(/\$(\d+)/g, "$1 dollars")); u.lang = "en-US"; u.rate = $("slow").checked ? 0.6 : 0.9;
-    const m = who === "M"; const v = m ? (male || voice) : voice; if (v) u.voice = v; if (m && !male) u.pitch = 0.6;
-    speechSynthesis.speak(u); }); }, 60);
-}
-const hush = () => { sayId++; if ("speechSynthesis" in window) speechSynthesis.cancel(); };
+const say = t => Voice.say(t, $("slow").checked), hush = () => Voice.stop();
 const spk = (t, label) => `<button class="btn" data-say="${esc(t)}">🔊 ${label || "再聽一次"}</button>`;
 
+/* ---------- 圖片：表情圖，或自己畫的「球和箱子」位置圖 ---------- */
+const BALL = {in:[60,62], inside:[60,62], on:[60,31], above:[60,12], over:[60,12], under:[60,104,1], below:[60,104,1], beside:[104,68], near:[106,68], behind:[78,42,0,1], front:[46,78], between:[60,68,2], into:[60,20,0,0,"M60 32V58"], out:[104,20,0,0,"M70 52L94 28"], outside:[104,68]};
+function pos(w){
+  const b = BALL[w]; if (!b) return ""; const [x, y, mode, back, arrow] = b, open = /^(in|inside|into|out)$/.test(w);
+  const box = (x0, y0, s) => `<rect x="${x0}" y="${y0}" width="${s}" height="${s}" rx="3" fill="var(--box)" ${open ? 'fill-opacity=".45"' : ""} stroke="var(--ink)" stroke-width="3"/>`;
+  const ball = `<circle cx="${x}" cy="${y}" r="10" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/>`;
+  const boxes = mode === 2 ? box(8, 52, 32) + box(80, 52, 32) : mode === 1 ? box(38, 44, 44) : box(38, 42, 44);
+  return `<svg viewBox="0 0 124 118" width="140" height="133" role="img" aria-label="球和箱子的位置圖">${back ? ball + boxes : boxes + ball}${arrow ? `<path d="${arrow}" stroke="var(--ink)" stroke-width="3" fill="none" stroke-dasharray="5 4"/>` : ""}</svg>`;
+}
+const face = i => (PIC[W[i][0]] || "").replace("~", "");
+const pic = (i, small) => { const f = face(i), p = f ? `<span class="pic${small ? " sm" : ""}" aria-hidden="true">${f}</span>` : small ? "" : pos(W[i][0]); return p; };
+const canPic = i => { const p = PIC[W[i][0]]; return !!p && p[0] !== "~"; };
+
 /* ---------- 選項：避開意思太接近的字，免得出現兩個正解 ---------- */
-const NEAR = "beautiful pretty lovely cute|maybe perhaps probably|big large great giant|small little|smart wise|delicious yummy|begin start|speak say talk tell|look see watch|store shop supermarket market|child kid baby|job work|boat ship|mad angry crazy|quick fast|happy glad|present gift prize|road street way|mail letter|bathroom restroom|home house apartment|couch sofa|above over on|below under down|beside near by|hello hi hey|cup glass|dish plate|hard difficult|end finish|problem question|shout cry|area place space|can able could|movie video|sea beach|nice kind good friendly|town city|rat mouse|also too either|the that this those these it|whether if|though but however|quite very so really|vacation holiday|class lesson course|a few|a little|jacket coat|hit knock|around about|choose pick|test quiz|group team band club|people person man guy|before ago past|after later then soon next|OK yes sure right fine|wonderful great excellent|arrive reach|sidewalk road|wet rainy|shirt T-shirt|bug insect|a.m. morning|p.m. afternoon evening night|autumn fall|will future|error mistake wrong|sick weak|learn study|noise sound voice|scooter motorcycle bicycle|drop fall|grass garden yard|country national|and with|money dollar cent|cost spend pay|bored boring|excited exciting|interested interesting|surprise surprised|show act|leave away|close near|theater movie|teach learn|clear sunny|cold cool|hot warm|every each all|may can|must should".split("|").map(s => s.split(" "));
+const NEAR = "beautiful pretty lovely cute|maybe perhaps probably|big large great giant|small little|smart wise|delicious yummy|begin start|speak say talk tell|look see watch|store shop supermarket market|child kid baby|job work|boat ship|mad angry crazy|quick fast|happy glad|present gift prize|road street way|mail letter|bathroom restroom|home house apartment|couch sofa|above over on|below under down|beside near by|hello hi hey|cup glass|dish plate|hard difficult|end finish|problem question|shout cry|area place space|can able could|movie video|sea beach|nice kind good friendly|town city|rat mouse|also too either|the that this those these it|whether if|though but however|quite very so really|vacation holiday|class lesson course|a few|a little|jacket coat|hit knock|around about|choose pick|test quiz|group team band club|people person man guy|before ago past|after later then soon next|OK yes sure right fine|wonderful great excellent|arrive reach|sidewalk road|wet rainy|shirt T-shirt|bug insect|a.m. morning|p.m. afternoon evening night|autumn fall|will future|error mistake wrong|sick weak|learn study|noise sound voice|scooter motorcycle bicycle|drop fall|grass garden yard|country national|and with|money dollar cent|cost spend pay|bored boring|excited exciting|interested interesting|surprise surprised|show act|leave away|close near|theater movie|teach learn|clear sunny|cold cool|hot warm|every each all|may can|must should|envelope letter mail postcard|moon night|sun day|bowl soup pot|bed bedroom sleep|bath bathroom shower|rain umbrella|nurse doctor|fork knife spoon|mountain hill|car taxi drive|music song|clock time hour watch|girl child kid daughter sister|boy son brother|pig pork|cow beef milk|chicken hen egg|tree plant|flower rose|snow winter snowy|fire hot|run jog race|walk go|book notebook dictionary read|pencil pen write|newspaper news|money dollar cent|fish fisherman|bicycle ride|soccer sports|television screen|dog puppy|coffee tea|bread toast|jeans pants|mouth lip|in into inside|out outside|tooth dentist|camera photo picture|student teacher school|king queen|bus metro train|foot toe leg|hospital doctor nurse|police officer|toy doll|star sky|bee insect bug|umbrella rainy|computer Internet|key lock|trash garbage|earth world".split("|").map(s => s.split(" "));
 const FEW = ["a few","a little","few","little","some","several","many","much","a lot","more","most"];
 const gl = z => z.split("；").map(x => x.replace(/（.*?）/g, "").replace(/的$/, "").trim());
 function clash(a, b){
@@ -63,14 +58,15 @@ const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const hit = i => new RegExp("(^|[^A-Za-z])(" + escRe(W[i][0]) + ")(?![A-Za-z])", W[i][0] === "May" || W[i][0] === "March" ? "" : "i");
 
 /* ---------- 題目 ---------- */
-const T_ = {see:"這個字是什麼意思？", hear:"聽到的字是什麼意思？", fill:"空格要填哪個字？"};
+const T_ = {see:"這個字是什麼意思？", hear:"聽到的字是什麼意思？", fill:"空格要填哪個字？", pic:"這張圖是哪個英文字？"};
 function wordQ(i, mode, on, noidea){
   const [en, zh, eg] = W[i];
   if (mode === "fill" && !hit(i).test(eg)) mode = "see";
-  const ks = shuffle([i, ...others(i, 3)]);
-  const foot = `<b>${esc(en)}</b>　${esc(zh)}<br><span class="en">${esc(eg)}</span>`;
-  const q = {id:"w" + i, how:T_[mode], foot, on, two:mode === "fill", opts:ks.map(k => ({t:mode === "fill" ? W[k][0] : W[k][1], ok:k === i})), say:mode === "fill" ? null : en, after:mode === "fill" ? eg : null};
-  q.html = mode === "see" ? `<div class="big en">${esc(en)}</div>` : mode === "hear" ? `<div class="big">🔊</div>` :
+  if (mode === "pic" && !canPic(i)) mode = "see";
+  const word = mode === "fill" || mode === "pic", ks = shuffle([i, ...others(i, 3)]);
+  const foot = `${pic(i, 1)}<b>${esc(en)}</b>　${esc(zh)}<br><span class="en">${esc(eg)}</span>`;
+  const q = {id:"w" + i, how:T_[mode], foot, on, two:word, opts:ks.map(k => ({t:word ? W[k][0] : W[k][1], ok:k === i})), say:word ? null : en, after:mode === "fill" ? eg : mode === "pic" ? en : null};
+  q.html = mode === "see" ? `<div class="big en">${esc(en)}</div>` : mode === "hear" ? `<div class="big">🔊</div>` : mode === "pic" ? `<div>${pic(i)}</div>` :
     `<p class="eg en">${esc(eg).replace(new RegExp(hit(i).source.replace(escRe(en), escRe(esc(en))), hit(i).flags), "$1＿＿＿")}</p><p class="zh">提示：${esc(zh)}</p>`;
   if (noidea) q.opts.push({t:"不知道", ok:false, idk:true});
   return q;
@@ -91,7 +87,7 @@ function verbQ(k, kind){
 }
 const threeOpts = a => shuffle(a.map((t, n) => ({t, ok:n === 0})));
 const qaQ = k => ({id:"q" + k, how:"聽問句，選出最適合的回答", html:`<div class="big">🔊</div>`, say:QA[k][0], opts:threeOpts(QA[k].slice(1)), foot:`<span class="en">${esc(QA[k][0])}<br><b>${esc(QA[k][1])}</b></span>`, on:ok => { S.q[k] = (S.q[k] || 0) + (ok ? 2 : 1); save(); }});
-const dlgQ = k => { const d = DLG[k], solo = d[0].length === 1; return {id:"d" + k, how:solo ? "聽完這段話，回答問題" : "聽完對話，回答問題", html:`<div class="big">🔊</div><p class="eg en">${esc(d[1])}</p>`, say:[...d[0], ["W", "Question. " + d[1]]], opts:threeOpts(d.slice(2)), foot:`<span class="en">${d[0].map(([a, t]) => (solo ? "" : `<b>${a}:</b> `) + esc(t)).join("<br>")}</span>`}; };
+const dlgQ = k => { const d = DLG[k], solo = d[0].length === 1; return {id:"d" + k, how:solo ? "聽完這段話，回答問題" : "聽完對話，回答問題", html:`<div class="big">🔊</div><p class="eg en">${esc(d[1])}</p>`, say:[...d[0], ["Q", d[1]]], opts:threeOpts(d.slice(2)), foot:`<span class="en">${d[0].map(([a, t]) => (solo ? "" : `<b>${a}:</b> `) + esc(t)).join("<br>")}</span>`}; };
 
 /* ---------- 作答流程 ---------- */
 let run = null;
@@ -146,8 +142,8 @@ function review(){
   const known = shuffle(RANK.filter(i => st(i) && st(i)[0] === KNOWN)), L = due().slice(0, 40);
   const spot = known.length >= 50 ? known.slice(0, 5) : [];
   if (!L.length && !spot.length) { mark("rev"); today_(); return; }
-  const modes = ["see", "hear", "fill"];
-  const items = shuffle([...L.map(i => wordQ(i, modes[(st(i)[0] + i) % 3], ok => put(i, ok ? Math.min(KNOWN, st(i)[0] + 1) : 1, !ok))), ...spot.map(i => wordQ(i, "hear", ok => { if (!ok) put(i, 1, true); }))]);
+  const modes = ["see", "hear", "fill", "pic"];
+  const items = shuffle([...L.map(i => wordQ(i, modes[(st(i)[0] + i) % 4], ok => put(i, ok ? Math.min(KNOWN, st(i)[0] + 1) : 1, !ok))), ...spot.map(i => wordQ(i, "hear", ok => { if (!ok) put(i, 1, true); }))]);
   quiz("複習舊單字", "答錯的字明天會再出現，答對的字會隔更久才出現。", items, (a, b) => { mark("rev"); result("複習完成", `第一次就答對 ${a} / ${b}。`, BACK); });
 }
 let cards = null;
@@ -159,14 +155,14 @@ function learn(){
 function card(){
   const i = cards.L[cards.p], [en, zh, eg] = W[i];
   $("ttl").textContent = `新單字 ${cards.p + 1} / ${cards.L.length}`; $("how").textContent = "先聽，再大聲跟著念三次，最後看意思和例句。"; $("prog").hidden = true;
-  $("stage").innerHTML = `<div class="stage"><div class="big en">${esc(en)}</div><div class="zh" style="font-size:22px">${esc(zh)}</div>
+  $("stage").innerHTML = `<div class="stage">${pic(i)}<div class="big en">${esc(en)}</div><div class="zh" style="font-size:22px">${esc(zh)}</div>
     <div class="row">${spk(en, "聽單字")}${spk(eg, "聽例句")}</div><p class="eg en">${esc(eg)}</p>
     <div class="row">${cards.p ? '<button class="btn" data-act="prevcard">上一個</button>' : ""}<button class="btn main" data-act="nextcard">${cards.p + 1 < cards.L.length ? "念過三次了，下一個" : "開始小測驗"}</button></div></div>`;
   say(en);
 }
 function learnQuiz(){
   const L = cards.L; cards = null;
-  quiz("新單字小測驗", "每個字考兩次：看一次、聽一次。", [...shuffle(L).map(i => wordQ(i, "see", ok => put(i, 1, !ok))), ...shuffle(L).map(i => wordQ(i, "hear"))], (a, b) => { mark("new"); result("新單字學完了", `今天多了 ${L.length} 個字。明天會自動考你一次。`, BACK); });
+  quiz("新單字小測驗", "每個字考兩次：看一次、聽一次。有圖的字再看圖選一次。", [...shuffle(L).map(i => wordQ(i, "see", ok => put(i, 1, !ok))), ...shuffle(L).map(i => wordQ(i, "hear")), ...shuffle(L.filter(canPic)).map(i => wordQ(i, "pic"))], (a, b) => { mark("new"); result("新單字學完了", `今天多了 ${L.length} 個字。明天會自動考你一次。`, BACK); });
 }
 const CH = []; VG.forEach((g, n) => { const ks = V.map((v, k) => k).filter(k => V[k][5] === n), m = Math.ceil(ks.length / 8), z = Math.ceil(ks.length / m); for (let p = 0; p < m; p++) CH.push({t:g[0] + (m > 1 ? `（${p + 1}）` : ""), h:g[1], ks:ks.slice(p * z, p * z + z)}); });
 const vtable = ks => `<div class="wrap"><table><thead><tr><th>原形</th><th>過去式</th><th>過去分詞</th><th>意思</th></tr></thead><tbody>${ks.map(k => `<tr class="en"><td><button class="x" data-say="${esc(vsay(V[k]))}" aria-label="聽 ${esc(V[k][0])} 三態">🔊 ${esc(V[k][0])}</button></td><td>${esc(V[k][1])}</td><td>${esc(V[k][2])}</td><td>${esc(V[k][3])}</td></tr>`).join("")}</tbody></table></div>`;
@@ -230,7 +226,7 @@ function rows(){
   const L = W.map((_, i) => i).filter(i => (!f || W[i][0].toLowerCase().includes(f) || W[i][1].includes(f)) && (!show || boxName(st(i) && st(i)[0]) === want));
   $("rows").innerHTML = `<p class="score">${L.length} 個字${L.length > 150 ? "，先顯示前 150 個" : ""}</p>` + wtable(L.slice(0, 150));
 }
-const wtable = L => L.length ? `<div class="wrap"><table><thead><tr><th>單字</th><th>意思</th><th>例句</th></tr></thead><tbody>${L.map(i => `<tr><td class="en"><button class="x" data-say="${esc(W[i][0])}">${esc(W[i][0])}</button></td><td>${esc(W[i][1])}</td><td class="en">${esc(W[i][2])}</td></tr>`).join("")}</tbody></table></div>` : "<p>沒有符合的字。</p>";
+const wtable = L => L.length ? `<div class="wrap"><table><thead><tr><th>單字</th><th>意思</th><th>例句</th></tr></thead><tbody>${L.map(i => `<tr><td class="en"><button class="x" data-say="${esc(W[i][0])}">${esc(W[i][0])}</button></td><td>${pic(i, 1)}${esc(W[i][1])}</td><td class="en">${esc(W[i][2])}</td></tr>`).join("")}</tbody></table></div>` : "<p>沒有符合的字。</p>";
 function counts(){ const c = {known:0, mid:0, todo:0, un:0}; W.forEach((_, i) => { const s = st(i); c[!s ? "un" : s[0] === KNOWN ? "known" : s[0] ? "mid" : "todo"]++; }); return c; }
 const hardest = () => RANK.filter(i => st(i) && st(i)[2] >= 2 && st(i)[0] < KNOWN).sort((a, b) => st(b)[2] - st(a)[2]).slice(0, 20);
 const week = () => RANK.filter(i => st(i) && st(i)[3] > today() - 7);

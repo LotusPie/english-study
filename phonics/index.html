@@ -82,6 +82,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
 </main>
 <footer>念出來的是整個單字的發音。單獨一個字母的聲音，請看紅色的 KK 音標，並聽老師示範。</footer>
 
+<script src="../audio.js"></script>
 <script>
 {
 const U = [
@@ -118,24 +119,11 @@ const U = [
 const NUM = ["一","二","三","四","五","六","七","八"];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let cur = 0, mode = "read", deck = [], idx = 0, right = 0, tried = 0, voice = null;
+let cur = 0, mode = "read", deck = [], idx = 0, right = 0, tried = 0;
 
-function pickVoice(){
-  if (!("speechSynthesis" in window)) return;
-  const vs = speechSynthesis.getVoices();
-  voice = vs.find(v => /en-US/i.test(v.lang) && /Samantha|Google US|Aria|Jenny|Zira/i.test(v.name))
-       || vs.find(v => /en-US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
-}
 function say(text, el){
-  if (!("speechSynthesis" in window)) { $("warn").style.display = "block"; return; }
-  try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US"; if (voice) u.voice = voice;
-    u.rate = $("slow").checked ? 0.65 : 0.95;
-    if (el) { el.classList.add("on"); u.onend = u.onerror = () => el.classList.remove("on"); }
-    speechSynthesis.speak(u);
-  } catch (e) { $("warn").style.display = "block"; }
+  Voice.say(text, $("slow").checked);
+  if (el) { el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 700); }
 }
 function wordBtn(w, label){ return `<button class="w en" data-say="${esc(w)}">${label || esc(w)}</button>`; }
 
@@ -203,8 +191,6 @@ $("tabs").addEventListener("keydown", e => {
   if (e.key === "ArrowLeft" && cur > 0) { go(cur - 1); $("tab" + cur).focus(); }
 });
 
-if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-else $("warn").style.display = "block";
 let start = 0; try { start = Math.min(7, Math.max(0, +(localStorage.getItem("phonics-unit") || 0))); } catch (e) {}
 go(start);
 }

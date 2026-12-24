@@ -66,6 +66,7 @@ input{font:inherit;font-size:24px;padding:8px 12px;border:2px solid var(--ink);b
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
   <p class="score" id="score"></p>
 </main>
+<script src="../audio.js"></script>
 <script>
 {
 const LEVELS = [
@@ -91,14 +92,9 @@ const ALL = ["fr","fl","cl","tr","gr","bl","pl","sw","st","sn","sp","dr","nd","m
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-let lv = 0, deck = [], pos = 0, right = 0, done = 0, voice = null, answered = false;
+let lv = 0, deck = [], pos = 0, right = 0, done = 0, answered = false;
 
-function pickVoice(){ const vs = speechSynthesis.getVoices(); voice = vs.find(v => /en-US/i.test(v.lang) && /Samantha|Google US|Aria|Jenny|Zira/i.test(v.name)) || vs.find(v => /en-US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; }
-function say(t){
-  if (!("speechSynthesis" in window)) { $("warn").style.display = "block"; return; }
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; if (voice) u.voice = voice; u.rate = $("slow").checked ? 0.6 : 0.95; speechSynthesis.speak(u); }
-  catch (e) { $("warn").style.display = "block"; }
-}
+const say = t => Voice.say(t, $("slow").checked);
 function hl(word, blend){  // 把組合標紅
   const i = word.indexOf(blend), j = word.lastIndexOf(blend);
   const k = blend.length <= 2 && word.endsWith(blend) && i !== 0 ? j : i;
@@ -193,7 +189,6 @@ document.addEventListener("submit", e => {
   nextBtn();
 });
 
-if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } else $("warn").style.display = "block";
 let s = 0; try { s = Math.min(3, Math.max(0, +(localStorage.getItem("blends-level") || 0))); } catch (e) {}
 start(s);
 }
